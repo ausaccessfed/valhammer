@@ -50,6 +50,14 @@ const common = {
         },
         {
             "customType": "regex",
+            "description": "Update actionlint release version",
+            "fileMatch": ["^\\.github/workflows/actionlint\\.yml$"],
+            "matchStrings": [
+                "#\\s*renovate:\\s*datasource=(?<datasource>[^\\s]+)\\s+depName=(?<depName>[^\\s]+)\\s+ACTIONLINT_VERSION:\\s*\"(?<currentValue>[^\"\\s]+)\""
+            ]
+        },
+        {
+            "customType": "regex",
             "fileMatch": ["Dockerfile"],
             "matchStrings": [
                 "\\s*#\\s*renovate:\\s*datasource=yum\\s*repo=(?<registryUrl>[^\\s]+)\\s+(?<depName>[^\\s]+)-(?<currentValue>[^\\s-]+-[^\\s-]+)"
@@ -75,6 +83,15 @@ const common = {
             "matchStrings": [
                 "\\s*#\\s*renovate:\\s*datasource=(?<datasource>[^\\s]+)\\s+depName=(?<depName>[^\\s]+)\\s+versioning=(?<versioning>[^\\s]+).*\n.*=(?<currentValue>.*)"
             ]
+        },
+        {
+            "customType": "regex",
+            "description": "Update Bundler version recorded in Gemfile.lock",
+            "managerFilePatterns": ["/(^|/)Gemfile\\.lock$/"],
+            "matchStrings": ["\\nBUNDLED WITH\\n\\s+(?<currentValue>\\S+)"],
+            "depNameTemplate": "bundler",
+            "datasourceTemplate": "rubygems",
+            "versioningTemplate": "ruby"
         }
     ],
     "ignoreDeps": ["ausaccessfed/workflows"],
@@ -103,6 +120,22 @@ const common = {
             "matchDatasources": ["docker"],
             "matchPackageNames": ["rockylinux"],
             "versioning": "semver"
+        },
+        {
+            "matchDatasources": ["docker"],
+            "pinDigests": true,
+            "minimumReleaseAgeBehaviour": "timestamp-optional"
+        },
+        {
+            "matchDatasources": ["docker"],
+            "matchPackageNames": ["ghcr.io/ausaccessfed/**", "*.dkr.ecr.*.amazonaws.com/**"],
+            "pinDigests": false,
+            "minimumReleaseAgeBehaviour": "timestamp-required"
+        },
+        {
+            "matchDatasources": ["docker", "ruby-version"],
+            "matchPackageNames": ["public.ecr.aws/docker/library/ruby", "ruby"],
+            "groupName": "ruby"
         },
         {
             "matchDatasources": ["github-releases"],
