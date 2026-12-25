@@ -1,5 +1,6 @@
 Bundler.setup
 require 'simplecov'
+SimpleCov.start
 
 ENV['RAILS_ENV'] = 'test'
 FileUtils.rm_f 'spec/db/test.sqlite3'
